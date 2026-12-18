@@ -41,6 +41,7 @@
   },
   "magpie": {
     "agent": "./.generated/agent.mjs",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzhiNWNmNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTIwIDE3aDI1djdIMjh2NmgxNXY3SDI4djZoMTd2N0gyMHoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "name": "Elyx",
     "summary": {
       "en": "Connect Elyx's Agent provider to a loopback Magpie Gateway with automatic platform setup.",

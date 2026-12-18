@@ -32,7 +32,7 @@ export function connect(input) {
 `;
 }
 
-export function renderPackageJson(version) {
+export function renderPackageJson(version, icon) {
   return JSON.stringify(
     {
       name: "magpie-elyx-agent-local",
@@ -40,7 +40,7 @@ export function renderPackageJson(version) {
       private: true,
       description: "Locally generated platform adapter for Magpie Elyx Agent",
       type: "module",
-      magpie: { agent: "./agent.mjs", name: "Elyx" },
+      magpie: { agent: "./agent.mjs", icon, name: "Elyx" },
     },
     null,
     2

@@ -93,6 +93,25 @@ test("runtime regenerates when a source file changes even if the version is unch
   assert.equal(unchanged.changed, false);
 });
 
+test("runtime regenerates when the Magpie icon changes", async (t) => {
+  const root = fixture(t);
+  const userData = path.join(root, "Elyx");
+  fs.mkdirSync(userData);
+  await ensureRuntimeAgent({ root, options: { userData } });
+
+  const packagePath = path.join(root, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(packagePath, "utf8"));
+  pkg.magpie.icon = "data:image/svg+xml;base64,PHN2Zy8+";
+  fs.writeFileSync(packagePath, JSON.stringify(pkg, null, 2) + "\n");
+
+  const result = await ensureRuntimeAgent({ root, options: { userData } });
+  assert.equal(result.changed, true);
+  const generated = JSON.parse(
+    fs.readFileSync(path.join(root, ".generated", "package.json"), "utf8")
+  );
+  assert.equal(generated.magpie.icon, pkg.magpie.icon);
+});
+
 test("relative explicit userData paths are rejected", async (t) => {
   const root = fixture(t);
   await assert.rejects(

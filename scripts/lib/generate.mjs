@@ -24,8 +24,8 @@ function writeAtomic(file, content) {
   fs.renameSync(temporary, file);
 }
 
-function readVersion(root) {
-  return JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).version;
+function readPackage(root) {
+  return JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 }
 
 export function cleanupDirectory(directory) {
@@ -66,6 +66,7 @@ function assertGeneratedTarget(pluginDir) {
 export function sourceFingerprint(root) {
   const hash = createHash("sha256");
   for (const file of [
+    "package.json",
     "runtime.mjs",
     "src/config.mjs",
     "scripts/lib/runtime.mjs",
@@ -110,11 +111,12 @@ export function stagePlugin({ root, pluginDir, userData, platform }) {
     path.join(parent, "." + path.basename(pluginDir) + ".tmp-")
   );
   try {
-    const pluginVersion = readVersion(root);
+    const packageJson = readPackage(root);
+    const pluginVersion = packageJson.version;
     const sourceHash = sourceFingerprint(root);
     writeAtomic(path.join(staging, "agent.mjs"), renderAgentModule({ userData, platform }));
     writeAtomic(path.join(staging, "config.mjs"), fs.readFileSync(path.join(root, "src", "config.mjs")));
-    writeAtomic(path.join(staging, "package.json"), renderPackageJson(pluginVersion));
+    writeAtomic(path.join(staging, "package.json"), renderPackageJson(pluginVersion, packageJson.magpie?.icon));
     writeAtomic(path.join(staging, "README.md"), renderReadme({ userData, platform, pluginDir }));
     writeAtomic(
       path.join(staging, MARKER),
