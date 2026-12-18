@@ -114,7 +114,10 @@ export function stagePlugin({ root, pluginDir, userData, platform }) {
     const packageJson = readPackage(root);
     const pluginVersion = packageJson.version;
     const sourceHash = sourceFingerprint(root);
-    writeAtomic(path.join(staging, "agent.mjs"), renderAgentModule({ userData, platform }));
+    writeAtomic(
+      path.join(staging, "agent.mjs"),
+      renderAgentModule({ userData, platform, icon: packageJson.magpie?.icon })
+    );
     writeAtomic(path.join(staging, "config.mjs"), fs.readFileSync(path.join(root, "src", "config.mjs")));
     writeAtomic(path.join(staging, "package.json"), renderPackageJson(pluginVersion, packageJson.magpie?.icon));
     writeAtomic(path.join(staging, "README.md"), renderReadme({ userData, platform, pluginDir }));

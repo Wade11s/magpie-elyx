@@ -110,6 +110,10 @@ test("runtime regenerates when the Magpie icon changes", async (t) => {
     fs.readFileSync(path.join(root, ".generated", "package.json"), "utf8")
   );
   assert.equal(generated.magpie.icon, pkg.magpie.icon);
+  const agent = await import(
+    pathToFileURL(path.join(root, ".generated", "agent.mjs")).href + "?icon"
+  );
+  assert.equal(agent.agent.icon, pkg.magpie.icon);
 });
 
 test("relative explicit userData paths are rejected", async (t) => {

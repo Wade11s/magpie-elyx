@@ -46,6 +46,7 @@ test("CLI generates a self-contained plugin without contacting Magpie", async (t
   const module = await import(pathToFileURL(path.join(pluginDir, "agent.mjs")));
   assert.equal(module.agent.dir, userData);
   assert.equal(module.agent.config, path.join(userData, "model-providers.json"));
+  assert.equal(module.agent.icon, sourcePackage.magpie.icon);
 
   const again = run([
     "--no-add",
