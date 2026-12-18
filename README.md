@@ -173,7 +173,7 @@ npm pack --dry-run
 - 仓库 Topic 使用 `magpie-plugin`，使仓库可自动出现在 `Plugins → Discover → Unofficial`。Magpie 最多约每 10 分钟查询一次 GitHub。
 - 当前不维护 npm 渠道，因此不使用需要同名 npm 包的外部 registry 收录路线。
 - Git 安装直接读取仓库根目录；运行所需文件必须提交，不能只存在于本地构建目录。
-- 插件图标内嵌在 `package.json` 的 `magpie.icon` 中（SVG data URI），Git 安装和本地生成的插件使用同一图标。
+- 插件图标内嵌在 `package.json` 的 `magpie.icon` 中（取自 Elyx 原应用图标的 256×256 PNG data URI），Git 安装和本地生成的插件使用同一图标。
 
 ## 参考
 

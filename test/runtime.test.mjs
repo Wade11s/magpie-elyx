@@ -101,7 +101,7 @@ test("runtime regenerates when the Magpie icon changes", async (t) => {
 
   const packagePath = path.join(root, "package.json");
   const pkg = JSON.parse(fs.readFileSync(packagePath, "utf8"));
-  pkg.magpie.icon = "data:image/svg+xml;base64,PHN2Zy8+";
+  pkg.magpie.icon = "data:image/png;base64,iVBORw0KGgo=";
   fs.writeFileSync(packagePath, JSON.stringify(pkg, null, 2) + "\n");
 
   const result = await ensureRuntimeAgent({ root, options: { userData } });

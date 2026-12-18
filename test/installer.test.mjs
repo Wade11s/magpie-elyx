@@ -40,7 +40,7 @@ test("CLI generates a self-contained plugin without contacting Magpie", async (t
   const sourcePackage = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const generatedPackage = JSON.parse(fs.readFileSync(path.join(pluginDir, "package.json"), "utf8"));
   assert.equal(generatedPackage.magpie.icon, sourcePackage.magpie.icon);
-  assert.match(generatedPackage.magpie.icon, /^data:image\/svg\+xml;base64,/);
+  assert.match(generatedPackage.magpie.icon, /^data:image\/png;base64,/);
   assert.ok(Buffer.byteLength(generatedPackage.magpie.icon) <= 1024 * 1024);
 
   const module = await import(pathToFileURL(path.join(pluginDir, "agent.mjs")));
