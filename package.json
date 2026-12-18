@@ -1,0 +1,50 @@
+{
+  "name": "magpie-elyx-agent",
+  "version": "0.3.0",
+  "description": "Single-repository Magpie Agent for connecting Elyx to a loopback Magpie Gateway on macOS, Windows, and Linux.",
+  "type": "module",
+  "main": "./runtime.mjs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wade11s/magpie-elyx.git"
+  },
+  "homepage": "https://github.com/Wade11s/magpie-elyx#readme",
+  "bugs": {
+    "url": "https://github.com/Wade11s/magpie-elyx/issues"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-agent",
+    "magpie-plugin",
+    "elyx"
+  ],
+  "bin": {
+    "magpie-elyx-agent": "./scripts/install.mjs"
+  },
+  "scripts": {
+    "check": "node --check runtime.mjs && node --check src/config.mjs && node --check scripts/install.mjs && node --check scripts/lib/platform.mjs && node --check scripts/lib/render.mjs && node --check scripts/lib/generate.mjs && node --check scripts/lib/runtime.mjs",
+    "test": "node --test",
+    "install:elyx": "node scripts/install.mjs",
+    "test:runtime": "node --test test/runtime.test.mjs"
+  },
+  "files": [
+    "runtime.mjs",
+    ".generated/",
+    "src/",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "magpie": {
+    "agent": "./.generated/agent.mjs",
+    "name": "Elyx",
+    "summary": {
+      "en": "Connect Elyx's Agent provider to a loopback Magpie Gateway with automatic platform setup.",
+      "zh": "自动适配当前平台，让 Elyx 的 Agent Provider 接入本机回环 Magpie Gateway；不写入 Gateway Key。"
+    }
+  }
+}
